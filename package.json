@@ -1,0 +1,22 @@
+{
+  "name": "zele-beverage-erp",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace @zele/api",
+    "dev:web": "npm run dev --workspace @zele/web",
+    "build": "npm run build --workspace @zele/api && npm run build --workspace @zele/web",
+    "lint": "npm run lint --workspace @zele/api && npm run lint --workspace @zele/web",
+    "db:generate": "npm run prisma:generate --workspace @zele/api",
+    "db:migrate": "npm run prisma:migrate --workspace @zele/api",
+    "db:seed": "npm run prisma:seed --workspace @zele/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

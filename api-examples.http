@@ -1,0 +1,52 @@
+@api = http://localhost:4000/api
+@token = paste-jwt-here
+
+### Login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@zelalem.et",
+  "password": "Password123!"
+}
+
+### Dashboard
+GET {{api}}/dashboard
+Authorization: Bearer {{token}}
+
+### Accounting Summary
+GET {{api}}/accounting/summary
+Authorization: Bearer {{token}}
+
+### Receivables Aging
+GET {{api}}/accounting/receivables-aging
+Authorization: Bearer {{token}}
+
+### Expense Report
+GET {{api}}/reporting/expenses
+Authorization: Bearer {{token}}
+
+### Create Manager Or Sales User
+POST {{api}}/auth/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "manager2@zelalem.et",
+  "fullName": "Area Manager",
+  "password": "Password123!",
+  "role": "MANAGER"
+}
+
+### Record Cash Flow Payment
+POST {{api}}/accounting/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "direction": "INBOUND",
+  "method": "CASH",
+  "amount": 12000,
+  "accountId": "replace-account-id",
+  "notes": "Collection from customer account"
+}

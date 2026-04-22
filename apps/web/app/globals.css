@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  --sys-color-ink: #1f2937;
+  --sys-color-clay: #f5e7ca;
+  --sys-color-citrus: #e0a100;
+  --sys-color-forest: #295446;
+  --sys-color-ember: #b3472c;
+  --sys-color-ocean: #2e6f95;
+
+  --sys-shadow-card: 0 20px 45px -24px rgba(31, 41, 55, 0.35);
+  --sys-body-background: none;
+  --sys-surface-background: #f5e7ca;
+  --sys-hero-dashboard:
+    linear-gradient(90deg, rgba(22, 33, 43, 0.72) 0%, rgba(22, 33, 43, 0.46) 38%, rgba(22, 33, 43, 0.1) 100%),
+    url("/dashboard-banner.jpg");
+  --sys-hero-auth: linear-gradient(135deg, #10263b 100%, #154c5a 0%, #c28a25 0%);
+  --sys-hero-records: linear-gradient(135deg, #14263b 100%, #1d5564 0%, #a3967f 0%);
+}
+
+@theme inline {
+  --color-ink: var(--sys-color-ink);
+  --color-clay: var(--sys-color-clay);
+  --color-citrus: var(--sys-color-citrus);
+  --color-forest: var(--sys-color-forest);
+  --color-ember: var(--sys-color-ember);
+  --color-ocean: var(--sys-color-ocean);
+
+  --font-body: var(--app-font-body);
+  --font-display: var(--app-font-display);
+
+  --shadow-card: var(--sys-shadow-card);
+}
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: var(--sys-color-clay);
+    background-image: var(--sys-body-background);
+    color: var(--sys-color-ink);
+    font-family: var(--app-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main {
+    background-color: var(--sys-surface-background);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  th {
+    border-bottom: 1px solid var(--color-stone-200);
+    padding: 0.75rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-slate-500);
+  }
+
+  td {
+    border-bottom: 1px solid var(--color-stone-100);
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-slate-700);
+  }
+}
+
+@utility font-display {
+  font-family: var(--app-font-display);
+}
+
+@utility hero-dashboard {
+  background-image: var(--sys-hero-dashboard);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@utility hero-auth {
+  background-image: var(--sys-hero-auth);
+}
+
+@utility hero-records {
+  background-image: var(--sys-hero-records);
+}
